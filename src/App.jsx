@@ -1,6 +1,6 @@
-
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
+import { supabase } from './supabase'
 
 import Login from './Login'
 import MyInventory from './MyInventory'
@@ -23,14 +23,34 @@ function App() {
   const [email, setEmail] = useState('sara@example.com')
 
   // Inventory items
-  const [inventoryItems, setInventoryItems] = useState([
-    { id: 1, name: 'Milk', category: 'Kitchen', quantity: 2, status: 'Available' },
-    { id: 2, name: 'Rice', category: 'Kitchen', quantity: 1, status: 'Need to Buy' },
-    { id: 3, name: 'Shampoo', category: 'Bathroom', quantity: 1, status: 'Available' },
-    { id: 4, name: 'Tissues', category: 'Bathroom', quantity: 3, status: 'Available' },
-    { id: 5, name: 'Olive Oil', category: 'Kitchen', quantity: 1, status: 'Need to Buy' },
-    { id: 6, name: 'Dish Soap', category: 'Cleaning', quantity: 2, status: 'Available' },
-  ])
+const [inventoryItems, setInventoryItems] = useState([])
+
+// Load inventory items from Supabase
+useEffect(() => {
+  const loadItems = async () => {
+    const { data, error } = await supabase
+      .from('items')
+      .select('*')
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      console.error('Error loading items:', error.message)
+      return
+    }
+
+    setInventoryItems(
+      data.map(item => ({
+        id: item.id,
+        name: item.item_name,
+        category: item.category,
+        quantity: item.quantity,
+        status: item.status
+      }))
+    )
+  }
+
+  loadItems()
+}, [])
 
   const [selectedCategory, setSelectedCategory] = useState('All Categories')
 
@@ -67,37 +87,84 @@ function App() {
     setCurrentPage('dashboard')
   }
 
-  // Add new item
-  const addNewItem = (newItem) => {
-    setInventoryItems(previousItems => [
-      ...previousItems,
-      { ...newItem, id: Date.now() }
+// Add new item to Supabase
+const addNewItem = async (newItem) => {
+  const { data, error } = await supabase
+    .from('items')
+    .insert([
+      {
+        item_name: newItem.name,
+        category: newItem.category,
+        quantity: newItem.quantity,
+        status: newItem.status
+      }
     ])
+    .select()
+    .single()
+
+  if (error) {
+    console.error('Error saving item:', error.message)
+    alert('Save error: ' + error.message)
+    return
   }
 
-  // Delete item
-  const deleteItem = (id) => {
-    setInventoryItems(previousItems =>
-      previousItems.filter(item => item.id !== id)
+  setInventoryItems(previousItems => [
+    ...previousItems,
+    {
+      id: data.id,
+      name: data.item_name,
+      category: data.category,
+      quantity: data.quantity,
+      status: data.status
+    }
+  ])
+}
+
+// Delete item from Supabase
+const deleteItem = async (id) => {
+  const { error } = await supabase
+    .from('items')
+    .delete()
+    .eq('id', id)
+
+  if (error) {
+    console.error('Error deleting item:', error.message)
+    alert('Could not delete item. Please try again.')
+    return
+  }
+
+  setInventoryItems(previousItems =>
+    previousItems.filter(item => item.id !== id)
+  )
+}
+
+// Toggle item status in Supabase
+const togglePurchased = async (id) => {
+  const currentItem = inventoryItems.find(item => item.id === id)
+
+  if (!currentItem) return
+
+  const newStatus = currentItem.status === 'Available'
+    ? 'Need to Buy'
+    : 'Available'
+
+  const { error } = await supabase
+    .from('items')
+    .update({ status: newStatus })
+    .eq('id', id)
+
+  if (error) {
+    console.error('Error updating item:', error.message)
+    alert('Could not update item. Please try again.')
+    return
+  }
+
+  setInventoryItems(previousItems =>
+    previousItems.map(item =>
+      item.id === id ? { ...item, status: newStatus } : item
     )
-  }
-
-  // Toggle purchased item in Shopping List
-  const togglePurchased = (id) => {
-    setInventoryItems(previousItems =>
-      previousItems.map(item =>
-        item.id === id
-          ? {
-              ...item,
-              status: item.status === 'Available'
-                ? 'Need to Buy'
-                : 'Available'
-            }
-          : item
-      )
-    )
-  }
-
+  )
+}
   // Add new category
   const addCategory = () => {
     const categoryName = window.prompt('Enter the new category name:')
