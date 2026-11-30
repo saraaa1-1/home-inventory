@@ -1,0 +1,223 @@
+ 
+.settings-main {
+  background: #FAF6F0;
+  padding: 28px 32px;
+  min-height: 100%;
+}
+
+.settings-header {
+  margin-bottom: 38px;
+}
+
+.settings-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #39283F;
+  margin: 0 0 4px;
+}
+
+.settings-header p {
+  font-size: 12px;
+  color: #96889A;
+  margin: 0;
+}
+
+.settings-card {
+  background: #FFFCF9;
+  border: 1px solid #EADDEB;
+  border-radius: 15px;
+  min-height: 484px;
+  padding: 17px 18px;
+  box-sizing: border-box;
+}
+
+.settings-card-heading h2 {
+  font-size: 17px;
+  color: #44304B;
+  margin: 0 0 3px;
+  font-weight: 700;
+}
+
+.settings-card-heading p {
+  font-size: 11px;
+  color: #A394A6;
+  margin: 0;
+}
+
+.settings-profile {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  margin: 27px 0 40px 21px;
+}
+
+.settings-avatar {
+  width: 77px;
+  height: 77px;
+  border-radius: 50%;
+  background: #EDE0F5;
+  color: #9870B5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-avatar svg {
+  width: 23px;
+  height: 23px;
+}
+
+.settings-profile h3 {
+  color: #44304B;
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.settings-profile p {
+  color: #A394A6;
+  font-size: 11px;
+  margin: 0;
+}
+
+.settings-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin: 0 22px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-field label {
+  font-size: 9px;
+  font-weight: 600;
+  color: #928397;
+}
+
+.settings-field input {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  border: 1px solid #E9DDE9;
+  border-radius: 11px;
+  background: #FFFCF9;
+  padding: 0 16px;
+  color: #49364F;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.settings-field input:focus {
+  border-color: #9870B5;
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  margin: 110px 22px 0;
+}
+
+.settings-actions button {
+  width: 150px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #956BB1;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-actions button:hover {
+  background: #80569E;
+}
+
+.settings-success {
+  color: #648B68;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .settings-fields {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 0;
+  }
+
+  .settings-profile {
+    margin-left: 0;
+  }
+
+  .settings-actions {
+    margin: 35px 0 0;
+    flex-wrap: wrap;
+  }
+}
+
+/* Fix Settings text alignment */
+
+.settings-main {
+  text-align: left !important;
+}
+
+.settings-header {
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+.settings-header h1,
+.settings-header p {
+  text-align: left !important;
+  width: 100%;
+}
+
+.settings-card-heading {
+  text-align: left !important;
+}
+
+.settings-card-heading h2,
+.settings-card-heading p {
+  text-align: left !important;
+  width: 100%;
+}
+
+.settings-profile {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+.settings-profile > div:last-child {
+  text-align: left !important;
+}
+
+.settings-fields {
+  text-align: left !important;
+}
+
+.settings-field {
+  align-items: flex-start !important;
+}
+
+.settings-field label {
+  text-align: left !important;
+  width: 100%;
+}
+/* Unified Main Page Title */
+
+.settings-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #493B50;
+  letter-spacing: -0.35px;
+  line-height: 1.3;
+}

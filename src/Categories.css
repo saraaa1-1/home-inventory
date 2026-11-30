@@ -1,0 +1,254 @@
+
+/* Categories Page */
+
+.categories-main {
+  background: #FDF7EF;
+  padding: 28px 34px;
+  text-align: left;
+}
+
+/* Header */
+
+.categories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.categories-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.35px;
+  word-spacing: 0;
+  line-height: 1.3;
+  color: #493B50;
+  margin: 0 0 5px;
+}
+
+.categories-header p {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: #9A8B9F;
+  margin: 0;
+}
+
+/* Add Category Button */
+
+
+.add-category-button {
+  width: 194px;
+  height: 43px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: #8E6BAE;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.add-category-button:hover {
+  background: #755391;
+}
+
+
+/* Categories Grid */
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+  width: 100%;
+  max-width: 950px;
+  margin: 55px auto 0;
+}
+
+/* Category Card */
+
+.category-card {
+  min-width: 0;
+  min-height: 155px;
+  padding: 15px 16px 12px;
+  background: #FFFCFA;
+  border: 1px solid #E9DDF4;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Card Heading */
+
+.category-card-heading {
+  margin-bottom: 10px;
+}
+
+.category-card-heading h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  color: #4A3B55;
+  margin: 0 0 3px;
+}
+
+.category-card-heading p {
+  font-size: 9px;
+  line-height: 1.2;
+  color: #897C91;
+  margin: 0;
+}
+
+/* Card Content */
+
+.category-card-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.category-card-content img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.category-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.category-card-info strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  line-height: 1.2;
+  color: #4A3B55;
+}
+
+.category-card-info small {
+  font-size: 9px;
+  line-height: 1.2;
+  color: #897C91;
+}
+
+/* View Items */
+
+.view-category-button {
+  padding: 0;
+  margin-top: auto;
+  border: none;
+  background: transparent;
+  color: #8E6BAE;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.view-category-button:hover {
+  color: #755391;
+  text-decoration: underline;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 700px;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .categories-main {
+    padding: 22px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .categories-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-top: 30px;
+  }
+
+  .categories-main {
+    padding: 20px 14px;
+  }
+}
+
+
+.category-card {
+  position: relative;
+}
+
+
+.category-card {
+  position: relative;
+}
+
+.category-delete-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff4f2;
+  color: #b65c5c;
+  border: 1px solid #efd8d5;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s ease;
+  z-index: 2;
+}
+
+.category-delete-button:hover {
+  background: #fce6e3;
+}
+ .categories-main {
+  background-color: #FAF6F0 !important;
+}
+/* Unified Main Page Title */
+
+.categories-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #493B50;
+  letter-spacing: -0.35px;
+  line-height: 1.3;
+}

@@ -1,0 +1,330 @@
+
+/* Main Inventory Page */
+
+.inventory-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
+  background-color: #FAF6F0;
+  color: #493B50;
+}
+
+/* Page Header */
+
+.inventory-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.inventory-header h1 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #493B50;
+  margin: 0 0 5px;
+  text-align: left;
+}
+
+.inventory-header p {
+  font-size: 12px;
+  color: #9A8B9F;
+  margin: 0;
+  text-align: left;
+}
+
+/* Toolbar */
+
+.inventory-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 22px;
+}
+
+.inventory-search {
+  flex: 1;
+  min-width: 0;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #E9DDF0;
+  border-radius: 8px;
+  background-color: #FFFCF9;
+}
+
+.inventory-search svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #A18AAE;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.inventory-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #493B50;
+  font-size: 10px;
+}
+
+.inventory-search input::placeholder {
+  color: #A99EAA;
+}
+
+/* Category Dropdown - Fixed Gray Background */
+
+.inventory-toolbar select {
+  width: 127px;
+  min-width: 127px;
+  height: 33px;
+  padding: 0 25px 0 10px;
+  border: 1px solid #E9DDF0;
+  border-radius: 8px;
+  background: #FFFCF9 !important;
+  background-color: #FFFCF9 !important;
+  color: #75667D !important;
+  font-size: 9px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  box-shadow: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.inventory-toolbar select:focus,
+.inventory-toolbar select:hover {
+  background-color: #FFFCF9 !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.inventory-toolbar select option {
+  background-color: #FFFCF9;
+  color: #75667D;
+}
+
+/* Add Button */
+
+.inventory-add-button {
+  width: 127px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #9670B5;
+  color: white;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* All Items Card */
+
+.inventory-table-card {
+  width: 100%;
+  padding: 12px 16px 18px;
+  border: 1px solid #E9DDF0;
+  border-radius: 11px;
+  background-color: #FFFCF9;
+  overflow-x: auto;
+}
+
+/* All Items Title */
+
+.inventory-table-title {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.inventory-table-title h2 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: #493B50;
+  text-align: left;
+}
+
+.inventory-table-title p {
+  margin: 0;
+  font-size: 9px;
+  color: #A092A5;
+  text-align: left;
+}
+
+/* Inventory Table */
+
+.inventory-table {
+  min-width: 490px;
+  width: 100%;
+}
+
+.inventory-table-header,
+.inventory-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.8fr 1fr 0.7fr;
+  align-items: center;
+  column-gap: 8px;
+  text-align: left;
+}
+
+.inventory-table-header {
+  min-height: 30px;
+  border-bottom: 1px solid #EEE6EF;
+  color: #9A8A9F;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.inventory-row {
+  min-height: 42px;
+  border-bottom: 1px solid #F0E9F0;
+  color: #65566D;
+  font-size: 9px;
+}
+
+.inventory-row:last-child {
+  border-bottom: none;
+}
+
+/* Item Name and Checkbox */
+
+.inventory-item-name {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+
+.inventory-item-name input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  margin: 0;
+  border: 1px solid #E5D5EC;
+  border-radius: 3px;
+  background-color: #FFFCF9;
+  cursor: pointer;
+}
+
+.inventory-item-name input[type="checkbox"]:checked {
+  background-color: #9670B5;
+  border-color: #9670B5;
+  box-shadow: inset 0 0 0 3px #FFFCF9;
+}
+
+/* Quantity Alignment */
+
+.inventory-table-header span:nth-child(3),
+.inventory-row > span:nth-child(3) {
+  text-align: center;
+}
+
+/* Status Labels */
+
+.inventory-available,
+.inventory-warning {
+  display: inline-block;
+  min-width: 60px;
+  padding: 5px 7px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.inventory-available {
+  background-color: #DDF3E7;
+  color: #4A9B72;
+}
+
+.inventory-warning {
+  background-color: #FFE8C8;
+  color: #B77B35;
+}
+
+/* Edit and Delete Actions */
+
+.inventory-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inventory-actions button {
+  width: 17px;
+  height: 20px;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: #A47CBD;
+  cursor: pointer;
+}
+
+.inventory-actions svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Empty Search Result */
+
+.inventory-empty {
+  padding: 25px;
+  text-align: center;
+  color: #A092A5;
+  font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .inventory-main {
+    padding: 20px 14px;
+  }
+
+  .inventory-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .inventory-search {
+    flex-basis: 100%;
+  }
+
+  .inventory-toolbar select {
+    flex: 1;
+  }
+
+  .inventory-add-button {
+    margin-left: 0;
+  }
+}
+/* Unified Main Page Title */
+
+.inventory-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #493B50;
+  letter-spacing: -0.35px;
+  line-height: 1.3;
+}
