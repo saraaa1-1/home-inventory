@@ -105,7 +105,7 @@ const addNewItem = async (newItem) => {
   if (error) {
     console.error('Error saving item:', error.message)
     alert('Save error: ' + error.message)
-    return
+    return false
   }
 
   setInventoryItems(previousItems => [
@@ -118,6 +118,7 @@ const addNewItem = async (newItem) => {
       status: data.status
     }
   ])
+  return true
 }
 
 // Delete item from Supabase

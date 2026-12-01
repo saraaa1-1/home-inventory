@@ -14,14 +14,12 @@ function Login({ onLogin }) {
 
   return (
     <div className="login-page">
-
       <div className="login-image">
         <img src={homeImage} alt="Home illustration" />
       </div>
 
       <div className="login-content">
         <div className="login-form">
-
           <svg
             className="login-logo"
             viewBox="0 0 48 48"
@@ -40,15 +38,12 @@ function Login({ onLogin }) {
           </svg>
 
           <h2>Home Inventory</h2>
-
-          <h1>Welcome&nbsp;back! 💜</h1>
-
+          <h1>Welcome back! 💜</h1>
           <p className="login-subtitle">
             Log in to manage your home inventory.
           </p>
 
           <form className="login-fields" onSubmit={handleSubmit}>
-
             <label htmlFor="firstName">FIRST NAME</label>
             <input
               id="firstName"
@@ -63,7 +58,7 @@ function Login({ onLogin }) {
               id="email"
               name="email"
               type="email"
-              placeholder="sara@example.com"
+              placeholder="Enter your email"
               required
             />
 
@@ -72,24 +67,14 @@ function Login({ onLogin }) {
               id="password"
               name="password"
               type="password"
-              placeholder="••••••••••"
+              placeholder="Enter your password"
               required
             />
 
             <button type="submit">Log In</button>
           </form>
-
-          <a href="#" className="forgot-password">
-            Forgot your password?
-          </a>
-
-          <p className="create-account">
-            New here? <a href="#">Create an account</a>
-          </p>
-
         </div>
       </div>
-
     </div>
   )
 }
